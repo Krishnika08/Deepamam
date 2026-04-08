@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Teacher ❤️ | A Heartfelt Tribute</title>
+
+    <!-- Premium Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Great+Vibes&family=Caveat:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <span class="theme-icon">☀️</span>
+    </button>
+
+    <!-- Premium Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">Deepa Mam ❤️</div>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#tutorSection" onclick="closeMenu()">Tutor</a></li>
+            <li><a href="#deepaLetterSection" onclick="closeMenu()">Letter</a></li>
+            <li><a href="#notesSection" onclick="closeMenu()">Notes</a></li>
+            <li><a href="#carouselSection" onclick="closeMenu()">Memories</a></li>
+            <li><a href="#quizSection" onclick="closeMenu()">Quiz</a></li>
+        </ul>
+    </nav>
+
+    <!-- Animated Background Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Star Field -->
+    <div class="stars-layer"></div>
+
+    <!-- Aurora Sweep -->
+    <div class="aurora"></div>
+
+    <!-- Floating Orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="orb orb4"></div>
+    <div class="orb orb5"></div>
+    <div class="orb orb6"></div>
+
+    <!-- Shooting Stars -->
+    <div class="shooting-stars-container">
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+
+    <!-- Grid Mesh -->
+    <div class="grid-overlay"></div>
+
+    <!-- Vignette -->
+    <div class="vignette"></div>
+
+    <!-- Cursor Glow Follower -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Floating Hearts Container (for celebration) -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ✦ CONTENT ✦ -->
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="subtitle-top">✦ A Heartfelt Dedication ✦</p>
+            <h1 class="main-title">For My <span class="golden">Beloved</span> Teacher</h1>
+            <p class="tagline"> Because your class had everything — learning, confusion, and a lot of memories 😄 .</p>
+            <div class="hero-divider">
+                <span></span><span class="diamond">◆</span><span></span>
+            </div>
+            <button class="enter-btn" onclick="startExperience()" id="enterBtn">
+                <span>Begin the Journey</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ✦ Interactive Tutor Request Section ✦ -->
+    <section class="tutor-section" id="tutorSection">
+        <div class="tutor-card">
+            <div class="tutor-sparkle">✦</div>
+            <h2 class="tutor-question">Will you be my tutor for the<br><span class="golden"> III CS class?</span>
+            </h2>
+            <p class="tutor-sub">Your guidance means the world 🌸</p>
+
+            <div class="tutor-buttons" id="tutorButtons">
+                <button class="btn-yes" id="btnYes" onclick="handleYes()">Yes ❤️</button>
+                <button class="btn-no" id="btnNo" onclick="handleNo()">No 😅</button>
+            </div>
+
+            <!-- Pleading message shown after multiple No clicks -->
+            <p class="plead-msg" id="pleadMsg">Please click Yes Mam ❤️</p>
+
+            <!-- Success message shown after Yes -->
+            <div class="yes-celebration" id="yesCelebration">
+                <div class="celebrate-emoji">🎉</div>
+                <p class="celebrate-text">Yay! Thank you Mam ❤️</p>
+                <p class="celebrate-sub">You just made my whole year brighter ✨</p>
+                <button class="reveal-btn" onclick="revealSite()">Continue exploring →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All remaining site content — hidden until Yes is clicked -->
+    <div id="lockedContent" class="locked-content">
+
+
+        <!-- ✦ Heartfelt Letter to Deepa Mam ✦ -->
+        <section class="deepa-letter-section" id="deepaLetterSection">
+            <div class="envelope-wrapper closed" id="envelopeWrapper">
+                <div class="envelope">
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap" id="envelopeFlap"></div>
+                    <div class="wax-seal" id="waxSeal" onclick="openEnvelope()">
+                        <div class="wax-inner">❤️<br><span>Click to Open</span></div>
+                    </div>
+                </div>
+                <div class="deepa-letter-card" id="hiddenLetter">
+                    <div class="deepa-letter-top">
+                        <span class="deepa-label">A Message From the Heart</span>
+                    </div>
+                    <p class="deepa-salutation">Dear <span class="golden">Deepa Mam,</span></p>
+                    <div class="deepa-body">
+                        <p>We may not always say it, but you truly mean a lot to all of us.</p>
+                        <p>As our class tutor for <em>III CS</em>, you have always been very helpful and supportive to
+                            all
+                            of us. We may not have participated in many competitions before, but after you came to our
+                            class, you encouraged us to step forward and take part in them. Because of your guidance,
+                            many
+                            of us started trying new things with more confidence.</p>
+                        <p>We also know that our class hasn’t always been easy to manage. With frequent absentees and
+                            all
+                            the challenges, you have handled many situations with patience and care.</p>
+                        <p>We are truly sorry if we ever tested your patience, Mam… and we sincerely thank you for still
+                            standing by us, guiding us, and never giving up on our class. Your support has meant more to
+                            us
+                            than words can express.</p>
+                        <p class="deepa-closing">We are really lucky to have you as our tutor. ❤️</p>
+                    </div>
+                    <div class="deepa-signature">With love &amp; gratitude 💛<br><span>— Your III CS Class</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ✦ STUDENT NOTES SECTION ✦ -->
+        <section class="notes-section reveal" id="notesSection">
+            <h2 class="section-heading">Little Things We'll Remember</h2>
+            <div class="awards-grid">
+                <div class="award-card reveal" onclick="popAwardConfetti(this)">
+                    <div class="award-inner">
+                        <div class="award-front">
+                            <div class="award-icon">💛</div>
+                            <h3>Krishnika D</h3>
+                        </div>
+                        <div class="award-back">
+                            <p style="font-size: 16px;">"At first, I wondered why our mam didn’t seem to stand up for
+                                our class... seeing you quietly support some students made me realize that true care
+                                isn’t always shown openly."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="award-card reveal" onclick="popAwardConfetti(this)">
+                    <div class="award-inner">
+                        <div class="award-front">
+                            <div class="award-icon">✨</div>
+                            <h3> By
+                                Vaithegi ❤️
+                            </h3>
+                        </div>
+                        <div class="award-back">
+                            <p>"Mam, the first thing I liked about you is your softness. You are rarely harsh and always
+                                kind. Only sometimes you are strict. I really admire how you guide us carefully in
+                                everything. You never say no when someone asks for help—you always support everyone.
+                                That’s what I like the most about you."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="award-card reveal" onclick="popAwardConfetti(this)">
+                    <div class="award-inner">
+                        <div class="award-front">
+                            <div class="award-icon">❤️</div>
+                            <h3> By
+                                Rajeshwari </h3>
+                        </div>
+                        <div class="award-back">
+                            <p>"Ma’am, you have always been supportive, friendly, and patient with us. You guided us in
+                                every situation and never pressured us, even during exams. Thank you for being the best
+                                class advisor — we are proud to be your students.❤️"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="award-card reveal" onclick="popAwardConfetti(this)">
+                    <div class="award-inner">
+                        <div class="award-front">
+                            <div class="award-icon">🌸</div>
+                            <h3> By
+                                Brindha V
+                            </h3>
+                        </div>
+                        <div class="award-back">
+                            <p>"If I have to describe my mam, she is a very kind and caring person. She always speaks
+                                gently and understands students well. Her teaching is clear and easy to understand. She
+                                patiently explains every doubt without getting angry. She always encourages us and
+                                builds our confidence, creating a friendly atmosphere in class. 🌸"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="award-card reveal" onclick="popAwardConfetti(this)">
+                    <div class="award-inner">
+                        <div class="award-front">
+                            <div class="award-icon">💖</div>
+                            <h3> By
+                                Priyanka
+                            </h3>
+                        </div>
+                        <div class="award-back">
+                            <p>"At first, I thought you were strict, but you are actually very kind. You have worked so
+                                hard for our class and corrected us, yet you never showed anger towards us. Whenever we
+                                didn’t understand, you patiently explained again. You always motivated us to be
+                                independent. We will truly miss you, ma’am."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="award-card reveal" onclick="popAwardConfetti(this)">
+                    <div class="award-inner">
+                        <div class="award-front">
+                            <div class="award-icon">💌</div>
+                            <h3>By Sindhu K J</h3>
+                        </div>
+                        <div class="award-back">
+                            <p style="font-size: 16px;">"You have always been a kind and understanding teacher who
+                                handled everything with patience. We felt comfortable approaching you anytime, and you
+                                always explained our doubts with a smile. Your classes were engaging and meaningful.
+                                Please don’t forget your first batch (2023–2026)—we will always remember you with
+                                respect and gratitude."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ✦ 3D MEMORY CAROUSEL ✦ -->
+        <section class="carousel-section reveal" id="carouselSection">
+            <h2 class="section-heading">Snapshot Memories 📸</h2>
+            <p class="carousel-hint">Drag to spin • Photos rotate automatically</p>
+            <div class="carousel-container">
+                <div class="carousel" id="mainCarousel">
+
+                    <div class="carousel-item">
+                        <div class="polaroid">
+                            <div class="polaroid-img-wrap">
+                                <img src="s1.png" alt="Memory 1" class="polaroid-img"
+                                    onerror="this.parentElement.classList.add('no-img')">
+                                <div class="polaroid-placeholder">📸</div>
+                            </div>
+                            <p class="polaroid-caption">From Classroom to Catwalk </p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="polaroid">
+                            <div class="polaroid-img-wrap">
+                                <img src="s2.png" alt="Memory 2" class="polaroid-img"
+                                    onerror="this.parentElement.classList.add('no-img')">
+                                <div class="polaroid-placeholder">📸</div>
+                            </div>
+                            <p class="polaroid-caption">In a World of Memories… She Stands in Color ✨</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="polaroid">
+                            <div class="polaroid-img-wrap">
+                                <img src="s3.jpeg" alt="Memory 3" class="polaroid-img"
+                                    onerror="this.parentElement.classList.add('no-img')">
+                                <div class="polaroid-placeholder">📸</div>
+                            </div>
+                            <p class="polaroid-caption">End of an Era… Start of Memories🥺</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="polaroid">
+                            <div class="polaroid-img-wrap">
+                                <img src="s4.jpeg" alt="Memory 4" class="polaroid-img"
+                                    onerror="this.parentElement.classList.add('no-img')">
+                                <div class="polaroid-placeholder">📸</div>
+                            </div>
+                            <p class="polaroid-caption">Classroom to playroom, love is the constant 💖</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="polaroid">
+                            <div class="polaroid-img-wrap">
+                                <img src="s5.jpeg" alt="Memory 5" class="polaroid-img"
+                                    onerror="this.parentElement.classList.add('no-img')">
+                                <div class="polaroid-placeholder">📸</div>
+                            </div>
+                            <p class="polaroid-caption">Our Class Queen </p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="polaroid">
+                            <div class="polaroid-img-wrap">
+                                <img src="s6.jpeg" alt="Memory 5" class="polaroid-img"
+                                    onerror="this.parentElement.classList.add('no-img')">
+                                <div class="polaroid-placeholder">📸</div>
+                            </div>
+                            <p class="polaroid-caption"> 2023 - 2026 Batch </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ✦ RECORDINGS & MEMORIES ✦ -->
+        <section class="recordings-section reveal" id="recordingsSection">
+            <h2 class="section-heading">Echoes & Memories</h2>
+            <div class="recordings-grid">
+                <div class="recording-card reveal">
+                    <div class="audio-container">
+                        <audio controls class="custom-audio">
+                            <source src="audio1.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    <p class="recording-feedback">"Because of You, I Saw My Worth 💖" </p>
+                </div>
+                <div class="recording-card reveal">
+                    <div class="audio-container">
+                        <audio controls class="custom-audio">
+                            <source src="audio2.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    <p class="recording-feedback">"Favorite by Heart, Comfort by Nature ✨"
+                    </p>
+                </div>
+                <div class="recording-card reveal">
+                    <div class="audio-container">
+                        <audio controls class="custom-audio">
+                            <source src="audio3.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    <p class="recording-feedback">"Forever Grateful, Forever Proud — Mam ❤️"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ✦ PREMIUM QUIZ SECTION ✦ -->
+        <section class="quiz-section reveal" id="quizSection">
+            <h2 class="section-heading">How Well Do You Know Your Class? 😄</h2>
+            <p class="quiz-intro">After everything… let’s see how well you really know us 😄✨</p>
+
+            <div class="quiz-card" id="quizContainer">
+                <div class="quiz-header">
+                    <span class="quiz-progress" id="quizProgress">Question 1/7</span>
+                    <span class="quiz-score" id="quizScoreDisplay">Score: 0</span>
+                </div>
+
+                <div class="quiz-body" id="quizBody">
+                    <p class="quiz-question" id="quizQuestionText"></p>
+                    <div class="quiz-options" id="quizOptionsContainer">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button class="quiz-next-btn hidden" id="quizNextBtn" onclick="nextQuestion()">Next ✨</button>
+                </div>
+
+                <div class="quiz-result-container hidden" id="quizResultContainer">
+                    <h3 class="quiz-result-score" id="quizFinalScore">7/7</h3>
+                    <p class="quiz-result-message" id="quizResultMessage"></p>
+                    <p class="quiz-final-quote">Because a great teacher doesn’t just teach… she understands ❤️</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Live Reaction Button -->
+        <button class="floating-heart-btn" id="liveHeartBtn" onclick="spawnReactionHeart()">❤️</button>
+
+        <!-- Footer -->
+        <footer class="footer reveal">
+            <p class="footer-script">Our attendance may be low, but our gratitude is high! ❤️ </p>
+            <p class="footer-small">❤️ Always you in our hearts mam ❤️</p>
+        </footer>
+
+    </div><!-- /#lockedContent -->
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
